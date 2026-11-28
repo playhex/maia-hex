@@ -3,6 +3,13 @@
 Predict, for a given Hex position and player rating, which move a human of that
 rating would play and how long they would think. Inspired by Maia Chess / Maia-2.
 
+## Proof of concept
+
+V1: takes as input player rating (and deviation), whether game was against a bot (assuming player plays differently against a bot), swap enabled or not.
+Result: I'm suprising that with few data and one hour of training (on rtx A1000), high rating plays not so bad. Adding few searching with mcts make it better, like a human really thinking like a human.
+
+Low rating plays not consistently: If I play bad, model respond bad (probably because it looks like a game with 2 newcomers), but if I play good, model play also good, and better than the rating (probably because a group of player play better than one player: good more are focused while bad moves are splitted and returns low policy).
+
 ## Export data
 
 ```bash
